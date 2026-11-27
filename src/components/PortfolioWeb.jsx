@@ -73,7 +73,12 @@ export default function Web() {
                 <div className="group relative aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5">
                   {/* 整個 scene 一起 scale */}
                   <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
-                    <img src={ppts[1]} className="h-full w-full object-cover" />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={ppts[1]}
+                      className="h-full w-full object-cover"
+                    />
                   </div>
                 </div>
               </FadeUp>
@@ -81,7 +86,12 @@ export default function Web() {
                 <div className="group relative aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5">
                   {/* 整個 scene 一起 scale */}
                   <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
-                    <img src={ppts[2]} className="h-full w-full object-cover" />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={ppts[2]}
+                      className="h-full w-full object-cover"
+                    />
                   </div>
                 </div>
               </FadeUp>
@@ -89,7 +99,12 @@ export default function Web() {
                 <div className="group relative aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5">
                   {/* 整個 scene 一起 scale */}
                   <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
-                    <img src={ppts[3]} className="h-full w-full object-cover" />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={ppts[3]}
+                      className="h-full w-full object-cover"
+                    />
                   </div>
                 </div>
               </FadeUp>
@@ -97,7 +112,12 @@ export default function Web() {
                 <div className="group relative aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5">
                   {/* 整個 scene 一起 scale */}
                   <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
-                    <img src={ppts[4]} className="h-full w-full object-cover" />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={ppts[4]}
+                      className="h-full w-full object-cover"
+                    />
                   </div>
                 </div>
               </FadeUp>
@@ -107,7 +127,12 @@ export default function Web() {
                   {/* 整個 scene 一起 scale */}
                   <div className="absolute inset-0">
                     {/* 背景 */}
-                    <img src={ppts[5]} className="h-full w-full object-cover" />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={ppts[5]}
+                      className="h-full w-full object-cover"
+                    />
                   </div>
                 </div>
               </FadeUp>
@@ -117,7 +142,12 @@ export default function Web() {
                   {/* 整個 scene 一起 scale */}
                   <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
                     {/* 背景 */}
-                    <img src={ppts[6]} className="h-full w-full object-cover" />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={ppts[6]}
+                      className="h-full w-full object-cover"
+                    />
                   </div>
                 </div>
               </FadeUp>
@@ -126,23 +156,12 @@ export default function Web() {
                 <div className="group relative aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5">
                   {/* 整個 scene 一起 scale */}
                   <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
-                    <img src={ppts[7]} className="h-full w-full object-cover" />
-                  </div>
-                </div>
-              </FadeUp>
-              <FadeUp>
-                <div className="group relative aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5">
-                  {/* 整個 scene 一起 scale */}
-                  <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
-                    <img src={ppts[8]} className="h-full w-full object-cover" />
-                  </div>
-                </div>
-              </FadeUp>
-              <FadeUp>
-                <div className="group relative aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5">
-                  {/* 整個 scene 一起 scale */}
-                  <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
-                    <img src={ppts[9]} className="h-full w-full object-cover" />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={ppts[7]}
+                      className="h-full w-full object-cover"
+                    />
                   </div>
                 </div>
               </FadeUp>
@@ -151,6 +170,34 @@ export default function Web() {
                   {/* 整個 scene 一起 scale */}
                   <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
                     <img
+                      loading="lazy"
+                      decoding="async"
+                      src={ppts[8]}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                </div>
+              </FadeUp>
+              <FadeUp>
+                <div className="group relative aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5">
+                  {/* 整個 scene 一起 scale */}
+                  <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={ppts[9]}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                </div>
+              </FadeUp>
+              <FadeUp>
+                <div className="group relative aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5">
+                  {/* 整個 scene 一起 scale */}
+                  <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
+                    <img
+                      loading="lazy"
+                      decoding="async"
                       src={ppts[10]}
                       className="h-full w-full object-cover"
                     />

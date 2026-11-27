@@ -7,6 +7,7 @@ import {
 import { useRef, useEffect } from "react";
 import { ScrollParallax } from "react-just-parallax";
 import { Link } from "react-router-dom";
+import LazyVideo from "./LazyVideo";
 import { Icon } from "@iconify/react";
 
 import logo from "../assets/logo/Healter-logo.webp";
@@ -344,6 +345,8 @@ export default function IKHTCG() {
               <FadeUp>
                 <div className="relative aspect-video overflow-hidden rounded-3xl border border-black/10 bg-white/5">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[0]}
                     className="w-full object-cover transition duration-300"
                   />
@@ -362,62 +365,72 @@ export default function IKHTCG() {
               <FadeUp>
                 <div className="relative aspect-video overflow-hidden rounded-3xl border border-black/10 bg-white/5">
                   <div className="absolute inset-0">
-                    <img src={ppts[1]} className="h-full w-full object-cover" />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={ppts[1]}
+                      className="h-full w-full object-cover"
+                    />
                   </div>
                 </div>
               </FadeUp>
 
               <FadeUp>
                 <div className="relaive group aspect-video overflow-hidden rounded-3xl border border-black/10 bg-white/5 backdrop-blur-md">
-                  <img src={ppts[2]} className="w-full object-cover" />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={ppts[2]}
+                    className="w-full object-cover"
+                  />
                   <div className="absolute inset-y-[10%] left-[5.7%] flex h-[80] w-[37%]">
-                    <video
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
+                    <LazyVideo
                       className="min-h-0 w-auto flex-1 object-contain"
-                    >
-                      <source src={cardDraw} type="video/mp4" />
-                    </video>
+                      sources={[{ src: cardDraw, type: "video/mp4" }]}
+                    />
                   </div>
                 </div>
               </FadeUp>
 
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-black/10 bg-white/5 backdrop-blur-md">
-                  <img src={ppts[3]} className="w-full object-cover" />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={ppts[3]}
+                    className="w-full object-cover"
+                  />
                   <div className="absolute inset-y-[28%] right-[5.7%] flex h-[54%] w-[88.3%]">
-                    <video
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
+                    <LazyVideo
                       className="min-h-0 w-auto flex-1 object-contain"
-                    >
-                      <source src={function1} type="video/mp4" />
-                    </video>
+                      sources={[{ src: function1, type: "video/mp4" }]}
+                    />
                     <div className="min-h-0 w-auto flex-1" />
-                    <video
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
+                    <LazyVideo
                       className="min-h-0 w-auto flex-1 object-contain"
-                    >
-                      <source src={function3} type="video/mp4" />
-                    </video>
+                      sources={[{ src: function3, type: "video/mp4" }]}
+                    />
                   </div>
                 </div>
               </FadeUp>
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-black/10 bg-white/5 backdrop-blur-md">
-                  <img src={ppts[4]} className="w-full object-cover" />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={ppts[4]}
+                    className="w-full object-cover"
+                  />
                 </div>
               </FadeUp>
               <FadeUp>
                 <div className="relative aspect-video overflow-hidden rounded-3xl border border-black/10 bg-white/5 backdrop-blur-md">
-                  <img src={ppts[5]} className="w-full object-cover" />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={ppts[5]}
+                    className="w-full object-cover"
+                  />
                 </div>
               </FadeUp>
 

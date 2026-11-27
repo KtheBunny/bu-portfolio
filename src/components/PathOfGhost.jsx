@@ -139,6 +139,7 @@ export default function PathOfGhost() {
             <div className="grid gap-10 md:grid-cols-1">
               <FadeUp>
                 <iframe
+                  loading="lazy"
                   src="https://www.youtube.com/embed/222H4_0xNIw?si=LRwQM2W3U8y1Ze8W"
                   title="YouTube video player"
                   className="aspect-video w-full rounded-3xl"
@@ -149,6 +150,8 @@ export default function PathOfGhost() {
               <FadeUp>
                 <div className="relative aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[0]}
                     className="w-full object-cover transition duration-300"
                   />
@@ -169,29 +172,42 @@ export default function PathOfGhost() {
                   {/* 整個 scene 一起 scale */}
                   <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
                     {/* 背景 */}
-                    <img src={ppts[1]} className="h-full w-full object-cover" />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={ppts[1]}
+                      className="h-full w-full object-cover"
+                    />
 
                     {/* overlay */}
                     <div className="absolute inset-y-[10%] right-[10%] flex w-[15%] flex-col">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={DeadAnimation}
                         className="min-h-0 w-auto object-contain"
                         style={{ imageRendering: "pixelated" }}
                       />
 
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={ClimbAnimation}
                         className="min-h-0 w-auto object-contain"
                         style={{ imageRendering: "pixelated" }}
                       />
 
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={RunAnimation}
                         className="min-h-0 w-auto object-contain"
                         style={{ imageRendering: "pixelated" }}
                       />
 
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={GhostAnimation}
                         className="min-h-0 w-auto object-contain"
                         style={{ imageRendering: "pixelated" }}
@@ -204,6 +220,8 @@ export default function PathOfGhost() {
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[2]}
                     className="w-full object-cover transition duration-300 group-hover:scale-110"
                   />
@@ -213,6 +231,8 @@ export default function PathOfGhost() {
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[3]}
                     className="w-full object-cover transition duration-300 group-hover:scale-110"
                   />
@@ -221,6 +241,8 @@ export default function PathOfGhost() {
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[4]}
                     className="w-full object-cover transition duration-300 group-hover:scale-110"
                   />
@@ -229,6 +251,8 @@ export default function PathOfGhost() {
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[5]}
                     className="w-full object-cover transition duration-300 group-hover:scale-110"
                   />
@@ -237,6 +261,8 @@ export default function PathOfGhost() {
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[6]}
                     className="w-full object-cover transition duration-300 group-hover:scale-110"
                   />
@@ -245,6 +271,8 @@ export default function PathOfGhost() {
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[7]}
                     className="w-full object-cover transition duration-300 group-hover:scale-110"
                   />
@@ -253,6 +281,8 @@ export default function PathOfGhost() {
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[8]}
                     className="w-full object-cover transition duration-300 group-hover:scale-110"
                   />

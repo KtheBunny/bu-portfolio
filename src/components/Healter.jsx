@@ -6,6 +6,7 @@ import {
 } from "framer-motion";
 import { useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
+import LazyVideo from "./LazyVideo";
 import { Icon } from "@iconify/react";
 
 import logo from "../assets/logo/Healter-logo.webp";
@@ -132,6 +133,7 @@ export default function Healter() {
             <div className="grid gap-10 md:grid-cols-1">
               <FadeUp>
                 <iframe
+                  loading="lazy"
                   src="https://www.youtube.com/embed/9U8CLFAh82Q?si=q4CiWrLMBlSWakSa"
                   title="YouTube video player"
                   className="aspect-video w-full rounded-3xl"
@@ -142,6 +144,8 @@ export default function Healter() {
               <FadeUp>
                 <div className="relative aspect-video overflow-hidden rounded-3xl border border-black/10 bg-white/5">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[0]}
                     className="w-full object-cover transition duration-300"
                   />
@@ -151,30 +155,55 @@ export default function Healter() {
               <FadeUp>
                 <div className="relative aspect-video overflow-hidden rounded-3xl border border-black/10 bg-white/5">
                   <div className="absolute inset-0">
-                    <img src={ppts[1]} className="h-full w-full object-cover" />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={ppts[1]}
+                      className="h-full w-full object-cover"
+                    />
                   </div>
                 </div>
               </FadeUp>
 
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-black/10 bg-white/5 backdrop-blur-md">
-                  <img src={ppts[2]} className="w-full object-cover" />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={ppts[2]}
+                    className="w-full object-cover"
+                  />
                 </div>
               </FadeUp>
 
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-black/10 bg-white/5 backdrop-blur-md">
-                  <img src={ppts[3]} className="w-full object-cover" />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={ppts[3]}
+                    className="w-full object-cover"
+                  />
                 </div>
               </FadeUp>
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-black/10 bg-white/5 backdrop-blur-md">
-                  <img src={ppts[4]} className="w-full object-cover" />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={ppts[4]}
+                    className="w-full object-cover"
+                  />
                 </div>
               </FadeUp>
               <FadeUp>
                 <div className="relative aspect-video overflow-hidden rounded-3xl border border-black/10 bg-white/5 backdrop-blur-md">
-                  <img src={ppts[5]} className="w-full object-cover" />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={ppts[5]}
+                    className="w-full object-cover"
+                  />
                   <div className="absolute bottom-[11%] left-[5.7%] flex w-[41.3%] items-center justify-center">
                     <a
                       href="https://www.realtimecolors.com/?colors=330c00-faf7f5-fec99a-f9dbc3-ffb7a8&fonts=Poppins-Poppins"
@@ -205,6 +234,7 @@ export default function Healter() {
 
               <FadeUp>
                 <iframe
+                  loading="lazy"
                   width="100%"
                   height="100%"
                   src="https://embed.figma.com/design/gOxQ3caVaHvmD5RxifTlT0/Healter-Prototype?node-id=0-1&embed-host=share"
@@ -214,54 +244,65 @@ export default function Healter() {
 
               <FadeUp>
                 <div className="relative aspect-video overflow-hidden rounded-3xl border border-black/10 bg-white/5 backdrop-blur-md">
-                  <img src={ppts[6]} className="w-full object-cover" />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={ppts[6]}
+                    className="w-full object-cover"
+                  />
                   <div className="absolute inset-y-[25%] right-[5.7%] flex h-[50%] w-[88.3%]">
-                    <video
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
+                    <LazyVideo
                       className="min-h-0 w-auto flex-1 object-contain"
-                    >
-                      <source src={function1} type="video/webm" />
-                      <source src={function1Mp4} type="video/mp4" />
-                    </video>
-                    <video
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
+                      sources={[
+                        { src: function1, type: "video/webm" },
+                        { src: function1Mp4, type: "video/mp4" },
+                      ]}
+                    />
+                    <LazyVideo
                       className="min-h-0 w-auto flex-1 object-contain"
-                    >
-                      <source src={function2} type="video/webm" />
-                      <source src={function2Mp4} type="video/mp4" />
-                    </video>
-                    <video
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
+                      sources={[
+                        { src: function2, type: "video/webm" },
+                        { src: function2Mp4, type: "video/mp4" },
+                      ]}
+                    />
+                    <LazyVideo
                       className="min-h-0 w-auto flex-1 object-contain"
-                    >
-                      <source src={function3} type="video/webm" />
-                      <source src={function3Mp4} type="video/mp4" />
-                    </video>
+                      sources={[
+                        { src: function3, type: "video/webm" },
+                        { src: function3Mp4, type: "video/mp4" },
+                      ]}
+                    />
                   </div>
                 </div>
               </FadeUp>
               <FadeUp>
                 <div className="aspect-video overflow-hidden rounded-3xl border border-black/10 bg-white/5 backdrop-blur-md">
-                  <img src={ppts[7]} className="w-full object-cover" />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={ppts[7]}
+                    className="w-full object-cover"
+                  />
                 </div>
               </FadeUp>
               <FadeUp>
                 <div className="aspect-video overflow-hidden rounded-3xl border border-black/10 bg-white/5 backdrop-blur-md">
-                  <img src={ppts[8]} className="w-full object-cover" />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={ppts[8]}
+                    className="w-full object-cover"
+                  />
                 </div>
               </FadeUp>
               <FadeUp>
                 <div className="aspect-video overflow-hidden rounded-3xl border border-black/10 bg-white/5 backdrop-blur-md">
-                  <img src={ppts[9]} className="w-full object-cover" />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={ppts[9]}
+                    className="w-full object-cover"
+                  />
                 </div>
               </FadeUp>
 

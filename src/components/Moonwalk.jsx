@@ -146,6 +146,7 @@ export default function Moonwalk() {
             <div className="grid gap-10 md:grid-cols-1">
               <FadeUp>
                 <iframe
+                  loading="lazy"
                   src="https://www.youtube.com/embed/se0cgF7GCdo?si=wC_s0rNkfuFI7kNZ"
                   title="YouTube video player"
                   className="aspect-video w-full rounded-3xl"
@@ -156,6 +157,8 @@ export default function Moonwalk() {
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[6]}
                     className="w-full object-cover transition duration-300 group-hover:scale-110"
                   />
@@ -165,6 +168,8 @@ export default function Moonwalk() {
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[0]}
                     className="w-full object-cover transition duration-300 group-hover:scale-110"
                   />
@@ -176,16 +181,25 @@ export default function Moonwalk() {
                   {/* 整個 scene 一起 scale */}
                   <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
                     {/* 背景 */}
-                    <img src={ppts[1]} className="h-full w-full object-cover" />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={ppts[1]}
+                      className="h-full w-full object-cover"
+                    />
 
                     {/* overlay */}
                     <div className="absolute inset-y-[10%] right-[0%] flex w-auto flex-col">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={ShootAnimation}
                         className="min-h-0 w-auto object-contain"
                         style={{ imageRendering: "pixelated" }}
                       />
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={DeadAnimation}
                         className="min-h-0 w-auto object-contain"
                         style={{ imageRendering: "pixelated" }}
@@ -200,27 +214,40 @@ export default function Moonwalk() {
                   {/* 整個 scene 一起 scale */}
                   <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
                     {/* 背景 */}
-                    <img src={ppts[2]} className="h-full w-full object-cover" />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={ppts[2]}
+                      className="h-full w-full object-cover"
+                    />
 
                     {/* overlay */}
                     <div className="absolute right-[4%] top-[10%] flex h-[80%] w-[10%] flex-col">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={CannonAnimation}
                         className="min-h-0 w-auto object-contain"
                       />
                     </div>
                     <div className="absolute right-[45%] top-[25%] flex h-[65%] w-[15%] flex-col">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={AsteroidAnimation}
                         className="min-h-0 w-auto object-contain"
                         style={{ imageRendering: "pixelated" }}
                       />
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={BubbleAnimation}
                         className="min-h-0 w-auto object-contain"
                         style={{ imageRendering: "pixelated" }}
                       />
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={CarrotAnimation}
                         className="min-h-0 w-auto object-contain"
                         style={{ imageRendering: "pixelated" }}
@@ -228,6 +255,8 @@ export default function Moonwalk() {
                     </div>
                     <div className="absolute bottom-[10%] right-[12%] flex w-[35%] flex-col">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={BlackholeAnimation}
                         className="min-h-0 w-auto object-contain"
                         style={{ imageRendering: "pixelated" }}
@@ -242,11 +271,21 @@ export default function Moonwalk() {
                   {/* 整個 scene 一起 scale */}
                   <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
                     {/* 背景 */}
-                    <img src={ppts[3]} className="h-full w-full object-cover" />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={ppts[3]}
+                      className="h-full w-full object-cover"
+                    />
 
                     {/* overlay */}
                     <div className="absolute left-[5.7%] top-[10%] w-[45%]">
-                      <img src={bg} className="min-h-0 w-auto object-contain" />
+                      <img
+                        loading="lazy"
+                        decoding="async"
+                        src={bg}
+                        className="min-h-0 w-auto object-contain"
+                      />
                     </div>
                   </div>
                 </div>
@@ -255,6 +294,8 @@ export default function Moonwalk() {
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[4]}
                     className="w-full object-cover transition duration-300 group-hover:scale-110"
                   />
@@ -263,6 +304,8 @@ export default function Moonwalk() {
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[5]}
                     className="w-full object-cover transition duration-300 group-hover:scale-110"
                   />

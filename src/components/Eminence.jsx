@@ -7,6 +7,7 @@ import {
 } from "framer-motion";
 import { useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
+import LazyVideo from "./LazyVideo";
 import { Icon } from "@iconify/react";
 
 import logo from "../assets/logo/Eminence-logo.png";
@@ -335,6 +336,7 @@ export default function Eminence() {
             <div className="grid gap-10 md:grid-cols-1">
               <FadeUp>
                 <iframe
+                  loading="lazy"
                   src="https://www.youtube.com/embed/YxCVZVR6xT4?si=7Ibymi1PXo8_QdAc"
                   title="YouTube video player"
                   className="aspect-video w-full rounded-3xl"
@@ -345,6 +347,8 @@ export default function Eminence() {
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[15]}
                     className="w-full object-cover transition duration-300 group-hover:scale-110"
                   />
@@ -354,6 +358,8 @@ export default function Eminence() {
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[0]}
                     className="w-full object-cover transition duration-300 group-hover:scale-110"
                   />
@@ -363,10 +369,14 @@ export default function Eminence() {
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[1]}
                     className="w-full object-cover transition duration-300 group-hover:scale-110"
                   />
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={AllCharacterAnimation}
                     className="absolute left-1/2 top-1/2 z-10 w-2/5 -translate-x-1/2 -translate-y-1/2 object-cover transition duration-300 group-hover:scale-150"
                     style={{ imageRendering: "pixelated" }}
@@ -377,6 +387,8 @@ export default function Eminence() {
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[2]}
                     className="w-full object-cover transition duration-300 group-hover:scale-110"
                   />
@@ -386,6 +398,8 @@ export default function Eminence() {
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[3]}
                     className="w-full object-cover transition duration-300 group-hover:scale-110"
                   />
@@ -394,6 +408,8 @@ export default function Eminence() {
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[4]}
                     className="w-full object-cover transition duration-300 group-hover:scale-110"
                   />
@@ -403,6 +419,8 @@ export default function Eminence() {
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[5]}
                     className="w-full object-cover transition duration-300 group-hover:scale-110"
                   />
@@ -411,6 +429,8 @@ export default function Eminence() {
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[6]}
                     className="w-full object-cover transition duration-300 group-hover:scale-110"
                   />
@@ -419,6 +439,8 @@ export default function Eminence() {
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[7]}
                     className="w-full object-cover transition duration-300 group-hover:scale-110"
                   />
@@ -427,6 +449,8 @@ export default function Eminence() {
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[8]}
                     className="w-full object-cover transition duration-300 group-hover:scale-110"
                   />
@@ -438,30 +462,29 @@ export default function Eminence() {
                   {/* 整個 scene 一起 scale */}
                   <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
                     {/* 背景 */}
-                    <img src={ppts[9]} className="h-full w-full object-cover" />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={ppts[9]}
+                      className="h-full w-full object-cover"
+                    />
 
                     {/* overlay */}
                     <div className="absolute inset-y-[10%] right-[5.7%] flex h-[80%] w-[40%] flex-col">
-                      <video
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
+                      <LazyVideo
                         className="min-h-0 w-auto flex-1 object-cover"
-                      >
-                        <source src={Parallax1} type="video/webm" />
-                        <source src={Parallax1Mp4} type="video/mp4" />
-                      </video>
-                      <video
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
+                        sources={[
+                          { src: Parallax1, type: "video/webm" },
+                          { src: Parallax1Mp4, type: "video/mp4" },
+                        ]}
+                      />
+                      <LazyVideo
                         className="min-h-0 w-auto flex-1 object-cover"
-                      >
-                        <source src={Parallax2} type="video/webm" />
-                        <source src={Parallax2Mp4} type="video/mp4" />
-                      </video>
+                        sources={[
+                          { src: Parallax2, type: "video/webm" },
+                          { src: Parallax2Mp4, type: "video/mp4" },
+                        ]}
+                      />
                     </div>
                   </div>
                 </div>
@@ -473,6 +496,8 @@ export default function Eminence() {
                   <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
                     {/* 背景 */}
                     <img
+                      loading="lazy"
+                      decoding="async"
                       src={ppts[10]}
                       className="h-full w-full object-cover"
                     />
@@ -480,28 +505,22 @@ export default function Eminence() {
                     {/* overlay */}
                     <div className="absolute inset-x-[5.7%] top-1/2 flex w-[88.6%] -translate-y-1/2 flex-row">
                       <div className="flex-1">
-                        <video
-                          autoPlay
-                          muted
-                          loop
-                          playsInline
+                        <LazyVideo
                           className="h-full w-full object-cover"
-                        >
-                          <source src={Fog1} type="video/webm" />
-                          <source src={Fog1Mp4} type="video/mp4" />
-                        </video>
+                          sources={[
+                            { src: Fog1, type: "video/webm" },
+                            { src: Fog1Mp4, type: "video/mp4" },
+                          ]}
+                        />
                       </div>
                       <div className="flex-1">
-                        <video
-                          autoPlay
-                          muted
-                          loop
-                          playsInline
+                        <LazyVideo
                           className="h-full w-full object-cover"
-                        >
-                          <source src={Fog2} type="video/webm" />
-                          <source src={Fog2Mp4} type="video/mp4" />
-                        </video>
+                          sources={[
+                            { src: Fog2, type: "video/webm" },
+                            { src: Fog2Mp4, type: "video/mp4" },
+                          ]}
+                        />
                       </div>
                     </div>
                   </div>
@@ -511,6 +530,8 @@ export default function Eminence() {
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[11]}
                     className="w-full object-cover transition duration-300 group-hover:scale-110"
                   />
@@ -519,6 +540,8 @@ export default function Eminence() {
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[12]}
                     className="w-full object-cover transition duration-300 group-hover:scale-110"
                   />
@@ -527,6 +550,8 @@ export default function Eminence() {
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[13]}
                     className="w-full object-cover transition duration-300 group-hover:scale-110"
                   />
@@ -535,19 +560,18 @@ export default function Eminence() {
               <FadeUp>
                 <div className="group aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ppts[14]}
                     className="w-full object-cover transition duration-300 group-hover:scale-110"
                   />
-                  <video
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
+                  <LazyVideo
                     className="absolute left-1/2 top-1/2 w-[30%] -translate-x-1/2 -translate-y-1/2 object-cover transition duration-300 group-hover:scale-[210%]"
-                  >
-                    <source src={Decoration} type="video/webm" />
-                    <source src={DecorationMp4} type="video/mp4" />
-                  </video>
+                    sources={[
+                      { src: Decoration, type: "video/webm" },
+                      { src: DecorationMp4, type: "video/mp4" },
+                    ]}
+                  />
                 </div>
               </FadeUp>
 

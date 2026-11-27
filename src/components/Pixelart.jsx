@@ -6,6 +6,7 @@ import {
 } from "framer-motion";
 import { useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
+import LazyVideo from "./LazyVideo";
 import { Icon } from "@iconify/react";
 
 //
@@ -146,7 +147,12 @@ export default function Pixelart() {
                 <div className="group relative aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5">
                   {/* 整個 scene 一起 scale */}
                   <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
-                    <img src={ppts[0]} className="h-full w-full object-cover" />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={ppts[0]}
+                      className="h-full w-full object-cover"
+                    />
                   </div>
                 </div>
               </FadeUp>
@@ -154,7 +160,12 @@ export default function Pixelart() {
                 <div className="group relative aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5">
                   {/* 整個 scene 一起 scale */}
                   <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
-                    <img src={ppts[1]} className="h-full w-full object-cover" />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={ppts[1]}
+                      className="h-full w-full object-cover"
+                    />
                   </div>
                 </div>
               </FadeUp>
@@ -162,7 +173,12 @@ export default function Pixelart() {
                 <div className="group relative aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5">
                   {/* 整個 scene 一起 scale */}
                   <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
-                    <img src={ppts[2]} className="h-full w-full object-cover" />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={ppts[2]}
+                      className="h-full w-full object-cover"
+                    />
                   </div>
                 </div>
               </FadeUp>
@@ -170,7 +186,12 @@ export default function Pixelart() {
                 <div className="group relative aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5">
                   {/* 整個 scene 一起 scale */}
                   <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
-                    <img src={ppts[3]} className="h-full w-full object-cover" />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={ppts[3]}
+                      className="h-full w-full object-cover"
+                    />
                   </div>
                 </div>
               </FadeUp>
@@ -178,7 +199,12 @@ export default function Pixelart() {
                 <div className="group relative aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5">
                   {/* 整個 scene 一起 scale */}
                   <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
-                    <img src={ppts[4]} className="h-full w-full object-cover" />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={ppts[4]}
+                      className="h-full w-full object-cover"
+                    />
                   </div>
                 </div>
               </FadeUp>
@@ -188,11 +214,21 @@ export default function Pixelart() {
                   {/* 整個 scene 一起 scale */}
                   <div className="absolute inset-0">
                     {/* 背景 */}
-                    <img src={ppts[5]} className="h-full w-full object-cover" />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={ppts[5]}
+                      className="h-full w-full object-cover"
+                    />
 
                     {/* overlay */}
                     <div className="absolute left-1/2 top-1/2 flex w-[61%] -translate-x-1/2 -translate-y-1/2 flex-row transition duration-300 group-hover:scale-[165%]">
-                      <img src={dn2} className="h-full w-full object-contain" />
+                      <img
+                        loading="lazy"
+                        decoding="async"
+                        src={dn2}
+                        className="h-full w-full object-contain"
+                      />
                     </div>
                   </div>
                 </div>
@@ -203,11 +239,18 @@ export default function Pixelart() {
                   {/* 整個 scene 一起 scale */}
                   <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
                     {/* 背景 */}
-                    <img src={ppts[6]} className="h-full w-full object-cover" />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={ppts[6]}
+                      className="h-full w-full object-cover"
+                    />
 
                     {/* overlay */}
                     <div className="absolute bottom-[10%] left-1/2 flex h-[80%] flex-row">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={EminenceAni}
                         className="h-full w-full object-contain"
                       />
@@ -220,7 +263,12 @@ export default function Pixelart() {
                 <div className="group relative aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5">
                   {/* 整個 scene 一起 scale */}
                   <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
-                    <img src={ppts[7]} className="h-full w-full object-cover" />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={ppts[7]}
+                      className="h-full w-full object-cover"
+                    />
                   </div>
                 </div>
               </FadeUp>
@@ -228,26 +276,39 @@ export default function Pixelart() {
                 <div className="group relative aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5">
                   {/* 整個 scene 一起 scale */}
                   <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
-                    <img src={ppts[8]} className="h-full w-full object-cover" />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={ppts[8]}
+                      className="h-full w-full object-cover"
+                    />
                     {/* overlay */}
                     <div className="absolute right-[4%] top-[10%] flex h-[80%] w-[10%] flex-col">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={CannonAnimation}
                         className="min-h-0 w-auto object-contain"
                       />
                     </div>
                     <div className="absolute right-[45%] top-[25%] flex h-[65%] w-[15%] flex-col">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={AsteroidAnimation}
                         className="min-h-0 w-auto object-contain"
                         style={{ imageRendering: "pixelated" }}
                       />
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={BubbleAnimation}
                         className="min-h-0 w-auto object-contain"
                         style={{ imageRendering: "pixelated" }}
                       />
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={CarrotAnimation}
                         className="min-h-0 w-auto object-contain"
                         style={{ imageRendering: "pixelated" }}
@@ -255,6 +316,8 @@ export default function Pixelart() {
                     </div>
                     <div className="absolute bottom-[10%] right-[12%] flex w-[35%] flex-col">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={BlackholeAnimation}
                         className="min-h-0 w-auto object-contain"
                         style={{ imageRendering: "pixelated" }}
@@ -267,7 +330,12 @@ export default function Pixelart() {
                 <div className="group relative aspect-video overflow-hidden rounded-3xl border border-white/10 bg-white/5">
                   {/* 整個 scene 一起 scale */}
                   <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
-                    <img src={ppts[9]} className="h-full w-full object-cover" />
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={ppts[9]}
+                      className="h-full w-full object-cover"
+                    />
                   </div>
                 </div>
               </FadeUp>
@@ -276,6 +344,8 @@ export default function Pixelart() {
                   {/* 整個 scene 一起 scale */}
                   <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
                     <img
+                      loading="lazy"
+                      decoding="async"
                       src={ppts[10]}
                       className="h-full w-full object-cover"
                     />
@@ -289,22 +359,21 @@ export default function Pixelart() {
                   <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
                     {/* 背景 */}
                     <img
+                      loading="lazy"
+                      decoding="async"
                       src={ppts[11]}
                       className="h-full w-full object-cover"
                     />
 
                     {/* overlay */}
                     <div className="absolute bottom-[10%] right-[5.6%] flex w-[41.3%] flex-row">
-                      <video
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
+                      <LazyVideo
                         className="min-h-0 w-auto flex-1 object-cover"
-                      >
-                        <source src={Parallax1} type="video/webm" />
-                        <source src={Parallax1Mp4} type="video/mp4" />
-                      </video>
+                        sources={[
+                          { src: Parallax1, type: "video/webm" },
+                          { src: Parallax1Mp4, type: "video/mp4" },
+                        ]}
+                      />
                     </div>
                   </div>
                 </div>
@@ -315,6 +384,8 @@ export default function Pixelart() {
                   {/* 整個 scene 一起 scale */}
                   <div className="absolute inset-0 transition duration-300 group-hover:scale-110">
                     <img
+                      loading="lazy"
+                      decoding="async"
                       src={ppts[12]}
                       className="h-full w-full object-cover"
                     />

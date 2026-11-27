@@ -1,7 +1,5 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
 import { motion } from "framer-motion";
 import { useMemo, useRef } from "react";
 import { createHeadingId } from "../utils/slugify";
@@ -242,17 +240,9 @@ export default function MarkdownArticle({ article, headings = [] }) {
           return <div className="mb-8">{renderChartBlock(content)}</div>;
         }
 
-        return !inline && language ? (
-          <SyntaxHighlighter
-            style={oneDark}
-            language={language}
-            PreTag="div"
-            className="mb-6 max-w-full overflow-x-auto rounded-2xl border border-white/10"
-            {...props}
-          >
-            {content}
-          </SyntaxHighlighter>
-        ) : (
+        // 目前文章沒有需要語法高亮的程式碼區塊。
+        // 之後若需要，可改用 react-syntax-highlighter 的 PrismLight 只註冊用到的語言。
+        return (
           <code
             className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-sm text-zinc-100"
             {...props}
@@ -262,7 +252,9 @@ export default function MarkdownArticle({ article, headings = [] }) {
         );
       },
       img: ({ ...props }) => (
+        // 不加 loading="lazy"：文章圖片沒有預留尺寸，延遲載入會讓側邊欄的跳轉位置錯位
         <img
+          decoding="async"
           className="my-8 h-auto max-h-[600px] w-full max-w-full object-contain"
           {...props}
         />

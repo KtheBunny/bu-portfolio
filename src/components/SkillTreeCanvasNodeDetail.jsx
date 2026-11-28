@@ -42,6 +42,8 @@ const SkillTreeCanvasNodeDetail = forwardRef(
   (
     {
       style = {},
+      variant = "floating", // "floating"：跟著節點的浮動卡；"sheet"：手機底部面板
+      onClose,
       icon,
       title,
       type,
@@ -56,23 +58,42 @@ const SkillTreeCanvasNodeDetail = forwardRef(
     ref,
   ) => {
     const { masterText, textColor, barColor } = getMasteryInfo(mastery);
+    const isSheet = variant === "sheet";
+
+    const wrapperStyle = isSheet
+      ? {
+          position: "fixed",
+          left: 56, // 側邊欄寬度 (w-14)
+          right: 0,
+          bottom: 0,
+          zIndex: 9999,
+        }
+      : { ...style, zIndex: 9999 };
 
     return (
       <FloatingPortal>
         <div
           ref={ref}
-          style={{
-            ...style,
-            zIndex: 9999,
-          }}
+          style={wrapperStyle}
           {...props}
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
+            initial={isSheet ? { opacity: 0, y: 40 } : { opacity: 0, scale: 0.8 }}
+            animate={isSheet ? { opacity: 1, y: 0 } : { opacity: 1, scale: 1 }}
             transition={{ type: "spring", stiffness: 300, damping: 20 }}
-            className="flex w-56 flex-col rounded border border-white bg-[rgba(0,0,0,0.5)] p-3 text-sm shadow-lg backdrop-blur-sm"
+            // 捲動放在做縮放動畫的這層：外層不裁切，彈簧動畫超出原尺寸時
+            // 不會冒出捲軸，白色外框也會跟著一起縮放
+            style={{
+              maxHeight: isSheet ? "60dvh" : "var(--detail-max-height, none)",
+              overflowX: "hidden",
+              overflowY: "auto",
+              overscrollBehavior: "contain",
+            }}
+            className={
+              isSheet
+                ? "flex w-full flex-col rounded-t-lg border border-b-0 border-white bg-[rgba(0,0,0,0.8)] p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-sm shadow-lg backdrop-blur-sm"
+                : "flex w-56 flex-col rounded border border-white bg-[rgba(0,0,0,0.5)] p-3 text-sm shadow-lg backdrop-blur-sm"
+            }
           >
             {/* 頭部 */}
             <div className="flex items-center gap-3">
@@ -83,6 +104,19 @@ const SkillTreeCanvasNodeDetail = forwardRef(
                 <h4 className={`font-bold ${textColor}`}>{title}</h4>
                 <p className="text-xs text-gray-400">{type}</p>
               </div>
+              {isSheet && (
+                <button
+                  type="button"
+                  aria-label="關閉技能說明"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onClose && onClose();
+                  }}
+                  className="ml-auto flex h-10 w-10 items-center justify-center rounded text-gray-300 hover:text-white"
+                >
+                  <Icon icon="material-symbols:close" width="24" height="24" />
+                </button>
+              )}
             </div>
 
             <hr className="my-2 border-gray-600" />
@@ -167,7 +201,7 @@ const SkillTreeCanvasNodeDetail = forwardRef(
                     e.stopPropagation();
                     onSelect && onSelect();
                   }}
-                  className="text-xs text-amber-500"
+                  className="py-2 text-left text-xs text-amber-500"
                 >
                   已選取，再次點擊取消選擇
                 </button>
@@ -177,10 +211,11 @@ const SkillTreeCanvasNodeDetail = forwardRef(
                     e.stopPropagation();
                     onSelect && onSelect();
                   }}
+                  disabled={mastery < 20}
                   className={
                     mastery < 20
-                      ? "text-xs text-gray-500"
-                      : "text-xs text-white hover:text-amber-300"
+                      ? "py-2 text-left text-xs text-gray-500"
+                      : "py-2 text-left text-xs text-white hover:text-amber-300"
                   }
                 >
                   {mastery < 20 ? "未解鎖" : "已解鎖，點擊選擇此技能"}

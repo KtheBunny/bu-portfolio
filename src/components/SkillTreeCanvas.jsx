@@ -11,6 +11,7 @@ export default function SkillTreeCanvas({
   selectedIds,
   setSelectedIds,
   currentProfession = "（無）",
+  onManualChange,
 }) {
   const [showCustomCursor, setShowCustomCursor] = useState(false);
 
@@ -56,41 +57,28 @@ export default function SkillTreeCanvas({
 
   // 切換選取（加入或移除 id）
   const toggleSelect = (id) => {
-    // setSelectedIds 由父元件傳入
-    setSelectedIds((prev) => {
-      const next = new Set(prev);
-      const isSelected = next.has(id);
+    const skill = skills.find((s) => s.id === id);
+    if (!skill) return;
 
-      // 找到此 node
-      const skill = skills.find((s) => s.id === id);
+    const next = new Set(selectedIds);
 
-      // ---------- 1. 如果是要選取 ----------
-      if (!isSelected) {
-        // 如果 mastery 小於 20，拒絕選取
-        const mastery = Number(skill.mastery ?? 0);
-        if (mastery < 20) {
-          return next;
-        }
+    if (!next.has(id)) {
+      // ---------- 1. 選取 ----------
+      // mastery 小於 20 的技能無法選取，不改變任何狀態
+      if (Number(skill.mastery ?? 0) < 20) return;
 
-        // 自動選取所有前置（包含遞迴的前置）
-        const ancestors = getAllAncestors(id);
-        ancestors.forEach((ancId) => next.add(ancId));
-        // 選取當前技能
-        next.add(id);
-        return next;
-      }
-
-      // ---------- 2. 如果是要取消 ----------
+      // 自動選取所有前置（包含遞迴的前置）
+      getAllAncestors(id).forEach((ancId) => next.add(ancId));
+      next.add(id);
+    } else {
+      // ---------- 2. 取消：連同所有後續技能一併取消 ----------
       next.delete(id);
+      getAllDescendants(id).forEach((childId) => next.delete(childId));
+    }
 
-      // 取得所有子孫 node
-      const descendants = getAllDescendants(id);
-
-      // 把所有後續 node 全部強制取消
-      descendants.forEach((childId) => next.delete(childId));
-
-      return next;
-    });
+    setSelectedIds(next);
+    // 通知父元件：選取已被手動修改（用來更新「當前職業」）
+    onManualChange && onManualChange(next);
   };
 
   // 供給 view 使用的 helper（便於 render）
@@ -241,8 +229,14 @@ export default function SkillTreeCanvas({
     // 只在初始載入時置中一次
     centerContainerInCanvas();
 
-    // 可選：視窗大小改變時再次調整（可依需求移除）
-    const onResize = () => centerContainerInCanvas();
+    // 只在寬度改變（例如裝置轉向）時重新置中；
+    // 手機捲動時網址列伸縮只會改變高度，若也重新置中會把使用者拉回原點
+    let lastWidth = window.innerWidth;
+    const onResize = () => {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      centerContainerInCanvas();
+    };
     window.addEventListener("resize", onResize);
 
     // cleanup
@@ -387,6 +381,7 @@ export default function SkillTreeCanvas({
               <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                 <div className="flex flex-col items-center">
                   <img
+                    draggable={false}
                     alt="BunnyK Icon"
                     className="z-10 max-w-20 rounded-lg border-[1px] shadow-lg"
                     src={icon}

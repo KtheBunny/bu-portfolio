@@ -1,8 +1,12 @@
 import {
+  autoUpdate,
   flip,
   offset,
   safePolygon,
   shift,
+  size,
+  useClick,
+  useDismiss,
   useFloating,
   useHover,
   useInteractions,
@@ -13,6 +17,10 @@ import { addCollection } from "@iconify/react";
 import { useState } from "react";
 
 import SkillTreeCanvasNodeDetail from "./SkillTreeCanvasNodeDetail";
+import useMediaQuery from "../hooks/useMediaQuery";
+
+// 說明卡與畫面邊緣保留的距離：上方避開頂部列、左側避開側邊欄 (w-14 = 56px)
+const VIEWPORT_PADDING = { top: 80, left: 64, right: 8, bottom: 8 };
 
 addCollection({
   prefix: "custom",
@@ -46,24 +54,52 @@ export default function SkillTreeCanvasNode({
 }) {
   const [isOpen, setIsOpen] = useState(false);
 
+  // 有滑鼠：hover 顯示說明、點擊選取
+  // 觸控：點擊開關說明，在說明卡內按按鈕才選取（避免點一下就同時選取）
+  const canHover = useMediaQuery("(hover: hover) and (pointer: fine)");
+  // 手機寬度改用底部面板，避免浮動卡片超出畫面
+  const isCompact = useMediaQuery("(max-width: 639px)");
+
   const { refs, floatingStyles, context } = useFloating({
     placement: "right",
-    middleware: [offset(10), flip(), shift()],
     open: isOpen,
     onOpenChange: setIsOpen,
+    whileElementsMounted: autoUpdate,
+    middleware: [
+      offset(10),
+      flip({ padding: VIEWPORT_PADDING }),
+      shift({ padding: VIEWPORT_PADDING }),
+      size({
+        padding: VIEWPORT_PADDING,
+        apply({ availableHeight, elements }) {
+          // 交給內層卡片使用，外層不設高度限制以免動畫時被裁切
+          elements.floating.style.setProperty(
+            "--detail-max-height",
+            `${Math.max(160, availableHeight)}px`,
+          );
+        },
+      }),
+    ],
   });
 
   const hover = useHover(context, {
+    enabled: canHover,
     handleClose: safePolygon(),
   });
+  const click = useClick(context, { enabled: !canHover });
+  const dismiss = useDismiss(context);
 
-  const { getReferenceProps, getFloatingProps } = useInteractions([hover]);
+  const { getReferenceProps, getFloatingProps } = useInteractions([
+    hover,
+    click,
+    dismiss,
+  ]);
 
   // 把 onClick 放進 getReferenceProps 以保留 floating-ui 的互動 props
   const referenceProps = getReferenceProps({
     onClick: (e) => {
       e.stopPropagation(); // 避免觸發 canvas 的 drag
-      onSelect && onSelect(id);
+      if (canHover) onSelect && onSelect(id);
     },
   });
 
@@ -103,7 +139,9 @@ export default function SkillTreeCanvasNode({
       {isOpen && (
         <SkillTreeCanvasNodeDetail
           ref={refs.setFloating}
-          style={floatingStyles}
+          variant={isCompact ? "sheet" : "floating"}
+          style={isCompact ? undefined : floatingStyles}
+          onClose={() => setIsOpen(false)}
           icon={icon}
           title={title}
           type={type}

@@ -57,3 +57,14 @@
   user-select: none;
   -webkit-touch-callout: none;
 }
+
+/* 技能樹頁：掛在 body 上，連同 Portal 出去的說明卡與彈出選單一起禁止
+   文字選取（藍色反白）、iOS 長按選單、圖片拖曳與手機點擊時的藍色高亮 */
+body.tree-no-select,
+body.tree-no-select * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  -webkit-tap-highlight-color: transparent;
+}

@@ -3,6 +3,7 @@ import {
   FloatingOverlay,
   FloatingPortal,
   offset,
+  shift,
   useFloating,
   useClick,
   useDismiss,
@@ -74,7 +75,7 @@ export default function SkillTreeTopBar({
     open: eduOpen,
     onOpenChange: setEduOpen,
     placement: "bottom",
-    middleware: [offset(8)],
+    middleware: [offset(8), shift({ padding: { left: 64, right: 8 } })],
     whileElementsMounted: autoUpdate,
   });
 
@@ -98,7 +99,7 @@ export default function SkillTreeTopBar({
     open: branchOpen,
     onOpenChange: setBranchOpen,
     placement: "bottom",
-    middleware: [offset(8)],
+    middleware: [offset(8), shift({ padding: { left: 64, right: 8 } })],
     whileElementsMounted: autoUpdate,
   });
 
@@ -116,24 +117,25 @@ export default function SkillTreeTopBar({
 
   return (
     <>
-      <header className="fixed left-0 top-0 z-40 flex w-screen items-center justify-between p-4 pl-20">
-        <div>
+      <header className="fixed left-0 top-0 z-40 flex w-screen items-center justify-between p-3 pl-[68px] sm:p-4 sm:pl-20">
+        <div className="hidden sm:block">
           <span className="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark">
             © Ian Keefe / Unsplash
           </span>
         </div>
 
-        <div className="flex items-center space-x-4">
+        <div className="ml-auto flex items-center space-x-2 sm:space-x-4">
           {/* 學歷 */}
           <div
             ref={eduRefs.setReference}
             {...getEduReferenceProps()}
-            className={`hidden h-12 w-fit cursor-pointer items-center justify-center rounded-[4px] border border-[rgba(255,255,255,0.25)] p-4 text-center text-text-secondary-light shadow-lg backdrop-blur-[1.5px] transition duration-200 hover:border-white hover:bg-white/10 hover:text-white md:flex dark:text-text-secondary-dark ${
+            aria-label="學歷 - 碩士"
+            className={`flex h-12 w-fit shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-[4px] border border-[rgba(255,255,255,0.25)] p-3 text-center text-text-secondary-light shadow-lg backdrop-blur-[1.5px] transition duration-200 hover:border-white hover:bg-white/10 hover:text-white md:p-4 dark:text-text-secondary-dark ${
               eduOpen ? "border-white bg-white/10 text-white" : ""
             } `}
           >
-            <span className="material-symbols-outlined mr-1">star</span>
-            <span className="font-semibold">學歷 - 碩士</span>
+            <span className="material-symbols-outlined md:mr-1">star</span>
+            <span className="hidden font-semibold md:inline">學歷 - 碩士</span>
           </div>
 
           {/* 工作分支按鈕 */}
@@ -143,7 +145,7 @@ export default function SkillTreeTopBar({
               branchRefs.setReference(node);
             }}
             {...getBranchReferenceProps()}
-            className={`flex h-12 w-fit cursor-pointer items-center justify-center rounded-[4px] border border-[rgba(255,255,255,0.25)] p-4 text-center text-text-secondary-light shadow-lg backdrop-blur-[1.5px] transition duration-200 hover:border-white hover:bg-white/10 hover:text-white dark:text-text-secondary-dark ${
+            className={`flex h-12 w-fit shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-[4px] border border-[rgba(255,255,255,0.25)] p-3 text-center md:p-4 text-text-secondary-light shadow-lg backdrop-blur-[1.5px] transition duration-200 hover:border-white hover:bg-white/10 hover:text-white dark:text-text-secondary-dark ${
               branchOpen ? "border-white bg-white/10 text-white" : ""
             } `}
           >
@@ -152,8 +154,9 @@ export default function SkillTreeTopBar({
           </div>
 
           <img
+            draggable={false}
             alt="User avatar"
-            className="h-12 w-12 cursor-pointer rounded-[4px] shadow-lg"
+            className="h-12 w-12 shrink-0 cursor-pointer rounded-[4px] shadow-lg"
             src={icon}
             onClick={(e) => {
               e.preventDefault();
@@ -162,6 +165,11 @@ export default function SkillTreeTopBar({
           />
         </div>
       </header>
+
+      {/* 手機上頂部空間不足，攝影師標示改放右下角 */}
+      <span className="pointer-events-none fixed bottom-2 right-3 z-40 text-[10px] text-text-secondary-dark sm:hidden">
+        © Ian Keefe / Unsplash
+      </span>
 
       {/* Onboarding Hint */}
       {showHint && referenceRect && (
@@ -179,7 +187,7 @@ export default function SkillTreeTopBar({
             }}
             className="z-[70]"
           >
-            <div className="flex h-full w-full items-center justify-center rounded-[4px] border border-white/40 bg-white/10 shadow-[0_0_25px_rgba(255,255,255,0.25)] backdrop-blur-[2px]">
+            <div className="flex h-full w-full items-center justify-center whitespace-nowrap rounded-[4px] border border-white/40 bg-white/10 shadow-[0_0_25px_rgba(255,255,255,0.25)] backdrop-blur-[2px]">
               <span className="material-symbols-outlined mr-1">layers</span>
 
               <span className="font-semibold">預設配點選擇</span>

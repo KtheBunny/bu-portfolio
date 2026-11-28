@@ -48,3 +48,12 @@
   background: rgba(255, 255, 255, 0.95); /* 按下時填滿白色（可選） */
   border-color: rgba(0, 0, 0, 0.1);
 }
+
+/* 首頁：禁止長按選取圖片／文字與 iOS 的長按選單（拷貝、查詢等）
+   用 * 套到每個子元素，避免被子元素 inline 的 user-select 覆蓋回來 */
+.home-no-select,
+.home-no-select * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}

@@ -1,14 +1,16 @@
-import { MouseParallax } from "react-just-parallax";
+import ParallaxLayer from "./ParallaxLayer";
+import CroppedImage from "./CroppedImage";
+import crops from "../assets/homeCrops.json";
 
 import z1 from "../assets/art/home-illustration-z101.webp";
 
-import z3 from "../assets/art/home-illustration-z103.webp";
+import z3 from "../assets/art/home-illustration-z103.crop.webp";
 
-import z5 from "../assets/art/home-illustration-z105.webp";
-import z6 from "../assets/art/home-illustration-z106.webp";
+import z5 from "../assets/art/home-illustration-z105.crop.webp";
+import z6 from "../assets/art/home-illustration-z106.crop.webp";
 import z7 from "../assets/art/home-illustration-z107.webp";
 import z8 from "../assets/art/home-illustration-z108.webp";
-import z9 from "../assets/art/home-illustration-z109.webp";
+import z9 from "../assets/art/home-illustration-z109.crop.webp";
 
 // import pixiv from "../assets/logo/pixiv.svg";
 
@@ -35,83 +37,51 @@ export default function HomeParaArt() {
           src={z1}
         />
 
-        <MouseParallax
-          isAbsolutelyPositioned
-          strength={0.03}
-          zIndex={3}
-          shouldPause={false}
-          enableOnTouchDevice={true}
-        >
-          <img
-            className="absolute h-full w-full scale-[103%] object-cover object-center"
+        <ParallaxLayer strength={0.03} zIndex={3}>
+          <CroppedImage
+            className="absolute h-full w-full scale-[103%]"
             src={z3}
+            meta={crops["home-illustration-z103"]}
           />
-        </MouseParallax>
+        </ParallaxLayer>
 
-        <MouseParallax
-          isAbsolutelyPositioned
-          strength={0.05}
-          zIndex={5}
-          shouldPause={false}
-          enableOnTouchDevice={true}
-        >
-          <img
-            className="absolute h-full w-full scale-[105%] object-cover object-center"
+        <ParallaxLayer strength={0.05} zIndex={5}>
+          <CroppedImage
+            className="absolute h-full w-full scale-[105%]"
             src={z5}
+            meta={crops["home-illustration-z105"]}
           />
-        </MouseParallax>
+        </ParallaxLayer>
 
-        <MouseParallax
-          isAbsolutelyPositioned
-          strength={0.1}
-          zIndex={6}
-          shouldPause={false}
-          enableOnTouchDevice={true}
-        >
-          <img
-            className="absolute h-full w-full scale-[110%] object-cover object-center"
+        <ParallaxLayer strength={0.1} zIndex={6}>
+          <CroppedImage
+            className="absolute h-full w-full scale-[110%]"
             src={z6}
+            meta={crops["home-illustration-z106"]}
           />
-        </MouseParallax>
+        </ParallaxLayer>
 
-        <MouseParallax
-          isAbsolutelyPositioned
-          strength={0.1}
-          zIndex={7}
-          shouldPause={false}
-          enableOnTouchDevice={true}
-        >
+        <ParallaxLayer strength={0.1} zIndex={7}>
           <img
             className="absolute h-full w-full scale-[110%] object-cover object-center"
             src={z7}
           />
-        </MouseParallax>
+        </ParallaxLayer>
 
-        <MouseParallax
-          isAbsolutelyPositioned
-          strength={0.15}
-          zIndex={8}
-          shouldPause={false}
-          enableOnTouchDevice={true}
-        >
+        <ParallaxLayer strength={0.15} zIndex={8}>
           <img
             className="absolute h-full w-full scale-[115%] object-cover object-center"
             src={z8}
           />
-        </MouseParallax>
+        </ParallaxLayer>
 
-        <MouseParallax
-          isAbsolutelyPositioned
-          strength={0.25}
-          zIndex={9}
-          shouldPause={false}
-          enableOnTouchDevice={true}
-        >
-          <img
-            className="pointer-events-none absolute h-full w-full object-cover object-center"
+        <ParallaxLayer strength={0.25} zIndex={9}>
+          <CroppedImage
+            className="pointer-events-none absolute h-full w-full"
             src={z9}
+            meta={crops["home-illustration-z109"]}
           />
-        </MouseParallax>
+        </ParallaxLayer>
       </div>
     </>
   );

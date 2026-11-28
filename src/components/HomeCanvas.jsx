@@ -12,21 +12,31 @@ export default function HomeCanvas() {
   const [showSeeMore, setShowSeeMore] = useState(false);
   const { playTransition } = usePageTransition();
   const containerRef = useRef(null);
-  const [containerWidth, setContainerWidth] = useState(0);
+  // 容器寬度存成 motion value：resize 時只更新樣式，不會讓整個首頁重新渲染
+  const containerWidth = useMotionValue(0);
   const hoverLock = useRef(false);
 
   const left = useSpring(0.33, { stiffness: 300, damping: 25, mass: 1.2 });
   const right = useSpring(0.66, { stiffness: 300, damping: 25, mass: 1.2 });
 
-  const leftPx = useTransform(left, (v) => v * containerWidth - 200);
-  const rightPx = useTransform(right, (v) => v * containerWidth);
-  const leftWidth = useTransform(left, (v) => v * containerWidth);
-  const midWidth = useTransform(
-    [left, right],
-    ([l, r]) => (r - l) * containerWidth + 400,
+  // 三格的「視窗」：外層用 translateX 定位、寬度跟著彈簧改變，
+  // 以 overflow-hidden 裁切（瀏覽器原生的矩形裁切，合成時只需處理可見範圍，
+  // 也會同時裁切點擊範圍），遮罩維持原本的百分比漸層。
+  // 內層固定為容器大小，用相反的 translateX 抵銷外層位移，所以內容不會跟著移動。
+  //
+  // 中間：left = l*W - 200、width = (r-l)*W + 400
+  const midX = useTransform([left, containerWidth], ([l, W]) => l * W - 200);
+  const midW = useTransform(
+    [left, right, containerWidth],
+    ([l, r, W]) => (r - l) * W + 400,
   );
-  const rightWidth = useTransform(right, (v) => (1 - v) * containerWidth);
-  const centerX = useTransform(leftPx, (v) => `calc(50vw - ${v}px)`);
+  const midInnerX = useTransform(midX, (v) => -v);
+  // 左邊：left = 0、width = l*W
+  const leftW = useTransform([left, containerWidth], ([l, W]) => l * W);
+  // 右邊：left = r*W、width = (1-r)*W
+  const rightX = useTransform([right, containerWidth], ([r, W]) => r * W);
+  const rightW = useTransform([right, containerWidth], ([r, W]) => (1 - r) * W);
+  const rightInnerX = useTransform(rightX, (v) => -v);
 
   const TitleClicked = () => {
     if (!isLeaving) {
@@ -41,18 +51,42 @@ export default function HomeCanvas() {
     }
   };
 
+  // 首頁停留期間，讓瀏覽器不把手指拖動當成捲動頁面：
+  // - touch-action: none → 不觸發捲動／網址列收合（DuckDuckGo 的網址列不會上下跳）
+  // - overscroll-behavior: none → 關掉 iPad/iOS 的橡皮筋回彈
+  // 觸控事件本身照常觸發，所以視差拖動不受影響；離開首頁時還原。
   useEffect(() => {
-    setIsLeaving(false);
+    const targets = [document.documentElement, document.body];
+    const saved = targets.map((el) => [
+      el.style.touchAction,
+      el.style.overscrollBehavior,
+    ]);
+    targets.forEach((el) => {
+      el.style.touchAction = "none";
+      el.style.overscrollBehavior = "none";
+    });
+    return () => {
+      targets.forEach((el, i) => {
+        el.style.touchAction = saved[i][0];
+        el.style.overscrollBehavior = saved[i][1];
+      });
+    };
+  }, []);
 
-    if (containerRef.current) {
-      setContainerWidth(containerRef.current.getBoundingClientRect().width);
-    }
-
-    const handleResize = () => {
+  // 量測容器寬度（掛載時與視窗 resize 時）
+  useEffect(() => {
+    const measure = () => {
       if (containerRef.current) {
-        setContainerWidth(containerRef.current.getBoundingClientRect().width);
+        containerWidth.set(containerRef.current.getBoundingClientRect().width);
       }
     };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [containerWidth]);
+
+  useEffect(() => {
+    setIsLeaving(false);
 
     // Scroll to leave page
     const handleWheel = (e) => {
@@ -63,13 +97,10 @@ export default function HomeCanvas() {
       }
     };
 
-    //window.addEventListener("mousemove", handleMove);
-    window.addEventListener("resize", handleResize);
-    window.addEventListener("wheel", handleWheel);
+    // handleWheel 不會呼叫 preventDefault，設為 passive 讓瀏覽器不必等待它
+    window.addEventListener("wheel", handleWheel, { passive: true });
     return () => {
-      //window.removeEventListener("mousemove", handleMove);
-      window.removeEventListener("resize", handleResize);
-      window.removeEventListener("wheel", handleWheel);
+      window.removeEventListener("wheel", handleWheel, { passive: true });
     };
   }, [isLeaving]);
 
@@ -173,7 +204,7 @@ export default function HomeCanvas() {
       {/* 首頁內容 */}
       <div
         ref={containerRef}
-        className="relative min-h-svh overflow-hidden"
+        className="home-no-select relative min-h-dvh overflow-hidden"
         style={{
           left: "3.5rem",
           width: "calc(100vw - 3.5rem)",
@@ -189,21 +220,22 @@ export default function HomeCanvas() {
             handleMotionDivEntering("middle");
           }}
           onPointerUp={handleMotionDivLeaving}
-          className="absolute top-0 h-full overflow-hidden"
+          className="absolute left-0 top-0 h-full overflow-hidden"
           style={{
-            left: leftPx,
-            width: midWidth,
+            x: midX,
+            width: midW,
             WebkitMaskImage:
               "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
             maskImage:
               "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
           }}
         >
-          <div
-            className="fixed left-[3.5rem] top-0 h-full"
+          <motion.div
+            className="absolute left-0 top-0 h-dvh"
             style={{
+              x: midInnerX,
+              width: containerWidth,
               backgroundColor: "#FFF",
-              width: "calc(100vw - 3.5rem)",
             }}
           >
             <div
@@ -235,7 +267,7 @@ export default function HomeCanvas() {
             </div>
 
             <HomeParaUI />
-          </div>
+          </motion.div>
         </motion.div>
 
         {/* Left Part */}
@@ -250,17 +282,15 @@ export default function HomeCanvas() {
           onPointerUp={handleMotionDivLeaving}
           className="absolute left-0 top-0 h-full overflow-hidden"
           style={{
-            width: leftWidth,
+            width: leftW,
             WebkitMaskImage:
               "linear-gradient(to right, black 85%, transparent)",
             maskImage: "linear-gradient(to right, black 85%, transparent)",
           }}
         >
-          <div
-            className="fixed left-[3.5rem] top-0 h-full"
-            style={{
-              width: "calc(100vw - 3.5rem)",
-            }}
+          <motion.div
+            className="absolute left-0 top-0 h-dvh"
+            style={{ width: containerWidth }}
           >
             <div
               className="group absolute left-1/2 top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 cursor-pointer flex-col items-center"
@@ -291,7 +321,7 @@ export default function HomeCanvas() {
             </div>
 
             <HomeParaGame />
-          </div>
+          </motion.div>
         </motion.div>
 
         {/* Right Part */}
@@ -304,17 +334,18 @@ export default function HomeCanvas() {
             handleMotionDivEntering("right");
           }}
           onPointerUp={handleMotionDivLeaving}
-          className="absolute right-0 top-0 h-full overflow-hidden"
+          className="absolute left-0 top-0 h-full overflow-hidden"
           style={{
-            width: rightWidth,
+            x: rightX,
+            width: rightW,
             WebkitMaskImage:
               "linear-gradient(to right, transparent, black 15%)",
             maskImage: "linear-gradient(to right, transparent, black 15%)",
           }}
         >
-          <div
-            className="fixed left-[3.5rem] top-0 h-full"
-            style={{ width: "calc(100vw - 3.5rem)" }}
+          <motion.div
+            className="absolute left-0 top-0 h-dvh"
+            style={{ x: rightInnerX, width: containerWidth }}
           >
             <div
               className="group absolute left-1/2 top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 cursor-pointer flex-col items-center"
@@ -345,7 +376,7 @@ export default function HomeCanvas() {
             </div>
 
             <HomeParaArt />
-          </div>
+          </motion.div>
         </motion.div>
       </div>
     </>

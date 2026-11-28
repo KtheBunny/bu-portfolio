@@ -7,6 +7,35 @@ import HomeParaArt from "./HomeParaArt";
 import HomeParaGame from "./HomeParaGame";
 import HomeParaUI from "./HomeParaUI";
 
+const MASK_MID =
+  "linear-gradient(to right, transparent, black 10%, black 90%, transparent)";
+const MASK_LEFT = "linear-gradient(to right, black 85%, transparent)";
+const MASK_RIGHT = "linear-gradient(to right, transparent, black 15%)";
+
+// 格子外層的 style：start／size 是格子在容器中的起點與寬度（px）
+function usePanelWindow(start, size, containerWidth, mask) {
+  const clipPath = useTransform(
+    [start, size, containerWidth],
+    ([s, w, W]) =>
+      `inset(0px ${Math.max(0, W - (s + w))}px 0px ${Math.max(0, s)}px)`,
+  );
+  const maskSize = useTransform(size, (w) => `${w}px 100%`);
+  const maskPosition = useTransform(start, (s) => `${s}px 0px`);
+  return {
+    width: containerWidth,
+    clipPath,
+    WebkitClipPath: clipPath,
+    WebkitMaskImage: mask,
+    maskImage: mask,
+    WebkitMaskSize: maskSize,
+    maskSize,
+    WebkitMaskPosition: maskPosition,
+    maskPosition,
+    WebkitMaskRepeat: "no-repeat",
+    maskRepeat: "no-repeat",
+  };
+}
+
 export default function HomeCanvas() {
   const [isLeaving, setIsLeaving] = useState(false);
   const [showSeeMore, setShowSeeMore] = useState(false);
@@ -19,24 +48,34 @@ export default function HomeCanvas() {
   const left = useSpring(0.33, { stiffness: 300, damping: 25, mass: 1.2 });
   const right = useSpring(0.66, { stiffness: 300, damping: 25, mass: 1.2 });
 
-  // 三格的「視窗」：外層用 translateX 定位、寬度跟著彈簧改變，
-  // 以 overflow-hidden 裁切（瀏覽器原生的矩形裁切，合成時只需處理可見範圍，
-  // 也會同時裁切點擊範圍），遮罩維持原本的百分比漸層。
-  // 內層固定為容器大小，用相反的 translateX 抵銷外層位移，所以內容不會跟著移動。
+  // 三格的「視窗」：每格外層固定為容器大小，伸縮時不改任何元素的尺寸，
+  // 只更新 clip-path 與遮罩的位置／大小。
+  // - clip-path: inset() 裁出格子的可見範圍，也同時裁切點擊範圍
+  // - 遮罩圖片用 mask-size／mask-position 放到格子的位置與寬度，
+  //   mask-repeat: no-repeat 讓遮罩以外的區域透明，所以漸層比例與原本的百分比遮罩相同
+  // 原本每幀改外層寬度，手機上每幀都要重新配置被遮罩的圖層，伸縮時畫面會閃爍。
   //
-  // 中間：left = l*W - 200、width = (r-l)*W + 400
+  // 中間：start = l*W - 200、size = (r-l)*W + 400
   const midX = useTransform([left, containerWidth], ([l, W]) => l * W - 200);
   const midW = useTransform(
     [left, right, containerWidth],
     ([l, r, W]) => (r - l) * W + 400,
   );
-  const midInnerX = useTransform(midX, (v) => -v);
-  // 左邊：left = 0、width = l*W
+  // 左邊：start = 0、size = l*W
+  const leftX = useMotionValue(0);
   const leftW = useTransform([left, containerWidth], ([l, W]) => l * W);
-  // 右邊：left = r*W、width = (1-r)*W
+  // 右邊：start = r*W、size = (1-r)*W
   const rightX = useTransform([right, containerWidth], ([r, W]) => r * W);
   const rightW = useTransform([right, containerWidth], ([r, W]) => (1 - r) * W);
-  const rightInnerX = useTransform(rightX, (v) => -v);
+
+  const midWindow = usePanelWindow(midX, midW, containerWidth, MASK_MID);
+  const leftWindow = usePanelWindow(leftX, leftW, containerWidth, MASK_LEFT);
+  const rightWindow = usePanelWindow(
+    rightX,
+    rightW,
+    containerWidth,
+    MASK_RIGHT,
+  );
 
   const TitleClicked = () => {
     if (!isLeaving) {
@@ -221,22 +260,11 @@ export default function HomeCanvas() {
           }}
           onPointerUp={handleMotionDivLeaving}
           className="absolute left-0 top-0 h-full overflow-hidden"
-          style={{
-            x: midX,
-            width: midW,
-            WebkitMaskImage:
-              "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
-            maskImage:
-              "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
-          }}
+          style={midWindow}
         >
           <motion.div
             className="absolute left-0 top-0 h-dvh"
-            style={{
-              x: midInnerX,
-              width: containerWidth,
-              backgroundColor: "#FFF",
-            }}
+            style={{ width: containerWidth, backgroundColor: "#FFF" }}
           >
             <div
               className="group absolute left-1/2 top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 cursor-pointer flex-col items-center"
@@ -281,12 +309,7 @@ export default function HomeCanvas() {
           }}
           onPointerUp={handleMotionDivLeaving}
           className="absolute left-0 top-0 h-full overflow-hidden"
-          style={{
-            width: leftW,
-            WebkitMaskImage:
-              "linear-gradient(to right, black 85%, transparent)",
-            maskImage: "linear-gradient(to right, black 85%, transparent)",
-          }}
+          style={leftWindow}
         >
           <motion.div
             className="absolute left-0 top-0 h-dvh"
@@ -335,17 +358,11 @@ export default function HomeCanvas() {
           }}
           onPointerUp={handleMotionDivLeaving}
           className="absolute left-0 top-0 h-full overflow-hidden"
-          style={{
-            x: rightX,
-            width: rightW,
-            WebkitMaskImage:
-              "linear-gradient(to right, transparent, black 15%)",
-            maskImage: "linear-gradient(to right, transparent, black 15%)",
-          }}
+          style={rightWindow}
         >
           <motion.div
             className="absolute left-0 top-0 h-dvh"
-            style={{ x: rightInnerX, width: containerWidth }}
+            style={{ width: containerWidth }}
           >
             <div
               className="group absolute left-1/2 top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 cursor-pointer flex-col items-center"
